@@ -13,7 +13,7 @@ COPY app.py .
 
 ENV PYTHONUNBUFFERED=1
 
-EXPOSE 3000
+EXPOSE 5000
 
 CMD ["python", "app.py"]
 
