@@ -1,19 +1,21 @@
-FROM python:3.11-slim
+FROM node:22-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openssl \
+    curl \
+    ca-certificates \
+    libc6 \
+    libstdc++6 \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+COPY package*.json ./
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN npm install --omit=dev
 
-COPY app.py .
-
-ENV PYTHONUNBUFFERED=1
+COPY . .
 
 EXPOSE 5000
 
-CMD ["python", "app.py"]
-
+CMD ["node", "index.js"]
